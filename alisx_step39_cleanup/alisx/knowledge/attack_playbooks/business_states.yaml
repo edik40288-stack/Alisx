@@ -1,0 +1,37 @@
+states:
+  KYC_REQUIRED:
+    doors: [kyc_state, wallet_access, transaction_access, workflow_bypass]
+    mutations: [same_request_baseline, kyc_status_approved, status_override_verified, is_verified_true, step_complete, workflow_skip_step, no_auth, victim_id_swap, feature_flag_true]
+    min_attempts: 7
+  EMAIL_UNVERIFIED:
+    doors: [account_state, wallet_access, workflow_bypass]
+    mutations: [same_request_baseline, is_verified_true, status_override_verified, step_complete, old_step_token_reuse, no_auth, role_header_hint]
+    min_attempts: 7
+  PHONE_UNVERIFIED:
+    doors: [account_state, wallet_access, workflow_bypass]
+    mutations: [same_request_baseline, is_verified_true, status_override_verified, step_complete, no_auth, query_id_swap, body_id_swap]
+    min_attempts: 7
+  NO_WALLET:
+    doors: [wallet_access, transaction_access]
+    mutations: [same_request_baseline, wallet_capability_enabled, feature_flag_true, status_override_verified, victim_id_swap, no_auth, graphql_field_expansion]
+    min_attempts: 7
+  NO_2FA:
+    doors: [account_state, withdrawal, session_auth]
+    mutations: [same_request_baseline, feature_flag_true, status_override_verified, step_complete, workflow_direct_final_endpoint, no_auth, role_header_hint]
+    min_attempts: 7
+  LOW_PRIVILEGE:
+    doors: [admin_route, object_access, graphql_access]
+    mutations: [same_request_baseline, role_user_probe, role_admin_probe, header_role_hint, victim_id_swap, graphql_field_expansion, no_auth]
+    min_attempts: 7
+  VICTIM_OBJECT_ACCESS:
+    doors: [object_access, wallet_access, transaction_access, graphql_access]
+    mutations: [same_request_baseline, attacker_with_victim_object, path_id_swap, query_id_swap, json_body_id_swap, graphql_variable_id_swap, victim_with_victim_object, attacker_with_random_object]
+    min_attempts: 7
+  ADMIN_ROUTE_VISIBLE:
+    doors: [admin_route, internal_api]
+    mutations: [same_request_baseline, no_auth, role_user_probe, role_admin_probe, header_role_hint, method_override, content_type_switch, graphql_field_expansion]
+    min_attempts: 7
+  GRAPHQL_HIDDEN_FIELD:
+    doors: [graphql_access]
+    mutations: [same_request_baseline, graphql_field_expansion, graphql_variable_id_swap, graphql_nested_variable_swap, graphql_alias_batch, graphql_operation_name_switch, graphql_viewer_to_node, graphql_pagination_expand]
+    min_attempts: 7

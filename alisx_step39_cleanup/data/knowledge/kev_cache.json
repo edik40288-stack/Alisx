@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "cve_id": "CVE-2024-ALISX-SEED",
+      "component": "vulnerable-demo-package",
+      "affected_versions": ["1.0.0", "1.0.1"],
+      "vendor_project": "ALISX Seed",
+      "vulnerability_name": "Seed reachable behavior fixture",
+      "required_behavior": ["debug_endpoint_reachable"],
+      "safe_verification": ["GET metadata endpoint", "passive fingerprint"]
+    }
+  ]
+}

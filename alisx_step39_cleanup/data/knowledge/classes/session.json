@@ -1,0 +1,132 @@
+{
+  "version": "1.0",
+  "category": "session",
+  "bug_patterns": [
+    {
+      "bug_type": "SESSION_CONFUSION",
+      "aliases": [
+        "SESSION_MIXUP",
+        "ACCOUNT_CONFUSION",
+        "COOKIE_CONFUSION"
+      ],
+      "signals": [
+        "multiple auth contexts",
+        "cookie/token swap",
+        "account marker mismatch",
+        "same browser context reused across roles"
+      ],
+      "probe_strategy": [
+        "isolate attacker/victim sessions",
+        "perform safe read through UnifiedExecutor per identity",
+        "compare account markers after token/cookie boundary changes",
+        "refute with strict session binding evidence"
+      ],
+      "verification_strategy": [
+        "build isolated session baseline",
+        "execute safe account/profile read after controlled context switch",
+        "compare identity markers"
+      ],
+      "refutation_strategy": [
+        "session remains bound to correct user",
+        "server invalidates mixed tokens",
+        "account marker follows authenticated principal"
+      ],
+      "false_positive_rules": [
+        "browser cache artifact",
+        "test account alias",
+        "same public profile data"
+      ],
+      "false_positive_signals": [
+        "cache artifact",
+        "public profile",
+        "shared test fixture"
+      ],
+      "confirmed_requires": [
+        "attacker context receives victim account marker",
+        "private session-bound field leaked",
+        "repeatable isolated replay"
+      ],
+      "evidence_requirements": [
+        "isolated session evidence",
+        "account marker evidence",
+        "cookie/token context evidence",
+        "response hash/repeatability evidence"
+      ],
+      "blocked_actions": [
+        "password reset",
+        "account mutation",
+        "session revocation mutation"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "session"
+    },
+    {
+      "bug_type": "OAUTH_MISTAKES",
+      "aliases": [
+        "OAUTH_MISCONFIG",
+        "OIDC_MISCONFIG",
+        "OAUTH_CONFUSION"
+      ],
+      "signals": [
+        "redirect_uri parameter",
+        "state/nonce marker",
+        "code/token exchange flow",
+        "openid configuration metadata"
+      ],
+      "probe_strategy": [
+        "collect OAuth/OIDC metadata safely",
+        "validate redirect/state/nonce handling with non-destructive probes",
+        "do not perform account takeover or token abuse",
+        "compare expected deny/sanitization responses"
+      ],
+      "verification_strategy": [
+        "fetch metadata and authorization endpoint behavior through UnifiedExecutor",
+        "check redirect/state/nonce validation markers",
+        "compare denial markers for malformed safe probes"
+      ],
+      "refutation_strategy": [
+        "strict redirect allowlist enforced",
+        "state/nonce required and validated",
+        "metadata matches expected issuer/audience"
+      ],
+      "false_positive_rules": [
+        "localhost/dev redirect intentionally allowed in scope",
+        "metadata-only finding without exploitability",
+        "provider-managed safe default"
+      ],
+      "false_positive_signals": [
+        "metadata-only signal",
+        "dev-only redirect",
+        "provider default behavior"
+      ],
+      "confirmed_requires": [
+        "auth flow accepts unsafe redirect/state condition in scoped test",
+        "impact marker documented without account takeover",
+        "repeatable safe proof"
+      ],
+      "evidence_requirements": [
+        "authorization URL evidence",
+        "metadata evidence",
+        "deny/accept comparison",
+        "scope/safety evidence"
+      ],
+      "blocked_actions": [
+        "token theft",
+        "account takeover",
+        "credential collection"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_METADATA",
+      "category": "session"
+    }
+  ]
+}

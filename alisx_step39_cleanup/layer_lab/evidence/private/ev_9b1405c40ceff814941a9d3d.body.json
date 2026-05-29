@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'csrf': 'tok-v', 'next': '/api/orders/100'}"
+}

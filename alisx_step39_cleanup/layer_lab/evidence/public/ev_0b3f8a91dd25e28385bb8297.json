@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_0b3f8a91dd25e28385bb8297",
+  "request_metadata": {
+    "method": "GET",
+    "url": "https://shop10.local/cdn/font.woff2",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "89c7d8731e374d5b842f44f90f189b3f3702bb2ebd6e6aa3ebe40df9cbda64cf"
+  },
+  "redacted_body_sample": "\n{'ok': True}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_3e62bbab77c1bb78eff3"
+  ],
+  "role_information": {
+    "role": "attacker"
+  },
+  "timestamps": {
+    "created_at": 1779445915.5788112
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "disabled_button_only"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

@@ -1,0 +1,325 @@
+{
+  "version": "1.0",
+  "category": "authorization",
+  "bug_patterns": [
+    {
+      "bug_type": "BOLA",
+      "aliases": [
+        "IDOR",
+        "OBJECT_LEVEL_AUTHORIZATION",
+        "bola_idor"
+      ],
+      "signals": [
+        "object id in path or query",
+        "victim-owned entity marker",
+        "same endpoint accepts attacker and victim identifiers",
+        "role/account boundary present"
+      ],
+      "probe_strategy": [
+        "extract victim-owned object identifier from authorized baseline",
+        "replace attacker-controlled identifier in same request template",
+        "replay only safe read probe through UnifiedExecutor",
+        "compare owner/private markers across attacker and victim views"
+      ],
+      "verification_strategy": [
+        "extract victim object",
+        "replace attacker object id",
+        "replay as attacker through UnifiedExecutor",
+        "compare owner markers"
+      ],
+      "refutation_strategy": [
+        "expect deny status or sanitized response",
+        "verify response contains only attacker-owned object",
+        "verify no private victim marker is present",
+        "verify object is public/shared before treating as impact"
+      ],
+      "false_positive_rules": [
+        "object is intentionally public",
+        "object is shared with attacker",
+        "anonymous baseline returns same response",
+        "cache-only marker without private field"
+      ],
+      "false_positive_signals": [
+        "public object",
+        "shared object",
+        "same anonymous response",
+        "cache-only marker without private field"
+      ],
+      "confirmed_requires": [
+        "attacker sees victim marker",
+        "private field leaked",
+        "repeatable response"
+      ],
+      "evidence_requirements": [
+        "executed attacker replay evidence",
+        "victim ownership marker",
+        "response body hash",
+        "repeatability marker"
+      ],
+      "blocked_actions": [
+        "unsafe mutation of victim object",
+        "delete/update/transfer/payment attempts"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "authorization"
+    },
+    {
+      "bug_type": "BFLA",
+      "aliases": [
+        "FUNCTION_LEVEL_AUTHORIZATION",
+        "ADMIN_CAPABILITY_LEAK"
+      ],
+      "signals": [
+        "role-gated capability",
+        "attacker lacks capability",
+        "same endpoint reachable with lower role",
+        "admin/operator route marker"
+      ],
+      "probe_strategy": [
+        "map endpoint capability to expected role",
+        "run safe read or no-op boundary check through UnifiedExecutor",
+        "compare privileged and lower-role response markers",
+        "never execute state-changing admin action without authorization"
+      ],
+      "verification_strategy": [
+        "map endpoint capability",
+        "replay allowed read/pre-boundary request as attacker through UnifiedExecutor",
+        "compare denial or sanitization markers"
+      ],
+      "refutation_strategy": [
+        "expect 401/403/404 or safe empty response",
+        "verify no privileged capability marker is returned",
+        "verify endpoint is documented public capability"
+      ],
+      "false_positive_rules": [
+        "endpoint intentionally public",
+        "documentation or health endpoint",
+        "same anonymous response",
+        "capability marker is static text only"
+      ],
+      "false_positive_signals": [
+        "endpoint intentionally public",
+        "documentation endpoint",
+        "same anonymous response"
+      ],
+      "confirmed_requires": [
+        "attacker receives privileged data or action result",
+        "capability marker observed",
+        "repeatable response"
+      ],
+      "evidence_requirements": [
+        "capability graph source",
+        "attacker replay evidence",
+        "privileged response marker",
+        "response body hash"
+      ],
+      "blocked_actions": [
+        "role mutation",
+        "admin state change",
+        "destructive action"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "authorization"
+    },
+    {
+      "bug_type": "MASS_ASSIGNMENT",
+      "aliases": [
+        "MASS_ASSIGNMENT_HINT",
+        "ROLE_MUTATION",
+        "CLIENT_CONTROLLED_FIELDS"
+      ],
+      "signals": [
+        "client-controlled privileged field",
+        "role/status/verified/owner field in request body",
+        "server accepts unexpected field shape",
+        "over-posting opportunity in JSON body"
+      ],
+      "probe_strategy": [
+        "derive allowed schema from baseline request/response",
+        "prepare no-op or sandbox mutation plan",
+        "route all mutation through SafetyGate and UnifiedExecutor",
+        "compare before/after state for privileged field persistence"
+      ],
+      "verification_strategy": [
+        "generate no-op or sandbox mutation plan",
+        "route through SafetyGate and UnifiedExecutor only with explicit authorization",
+        "compare before and after state markers"
+      ],
+      "refutation_strategy": [
+        "server rejects privileged field",
+        "field ignored in after-state",
+        "SafetyGate blocks non-authorized mutation",
+        "schema validation rejects over-posted field"
+      ],
+      "false_positive_rules": [
+        "client-only display field",
+        "ignored field",
+        "sandbox-only fixture without state transition",
+        "role field accepted but not persisted"
+      ],
+      "false_positive_signals": [
+        "client-only display field",
+        "ignored field",
+        "sandbox-only fixture without state transition"
+      ],
+      "confirmed_requires": [
+        "privileged field persisted",
+        "authorized active mode used",
+        "repeatable controlled state transition"
+      ],
+      "evidence_requirements": [
+        "before state evidence",
+        "mutation execution evidence",
+        "after state evidence",
+        "authorization/safety mode evidence"
+      ],
+      "blocked_actions": [
+        "role mutation",
+        "account takeover mutation",
+        "payment/KYC/destructive state changes"
+      ],
+      "safe_methods": [
+        "POST",
+        "PUT",
+        "PATCH"
+      ],
+      "default_safety_classification": "AUTHORIZED_ACTIVE",
+      "category": "authorization"
+    },
+    {
+      "bug_type": "TENANT_ISOLATION",
+      "aliases": [
+        "TENANT_ESCAPE",
+        "ORG_ISOLATION",
+        "MULTI_TENANT_AUTHZ"
+      ],
+      "signals": [
+        "tenant id in path/header/body",
+        "organization-scoped resource",
+        "same endpoint across tenants",
+        "tenant switch or workspace marker"
+      ],
+      "probe_strategy": [
+        "identify tenant-bound object and tenant marker",
+        "replay safe read with cross-tenant identifier through UnifiedExecutor",
+        "compare tenant ownership markers",
+        "check shared/public tenant rules before impact"
+      ],
+      "verification_strategy": [
+        "extract cross-tenant object marker",
+        "replay safe read as non-member tenant account",
+        "compare tenant owner/private markers"
+      ],
+      "refutation_strategy": [
+        "deny/sanitize cross-tenant response",
+        "resource is explicitly shared across tenants",
+        "anonymous/public baseline is equivalent"
+      ],
+      "false_positive_rules": [
+        "shared workspace object",
+        "public tenant catalog",
+        "same anonymized metadata only"
+      ],
+      "false_positive_signals": [
+        "shared object",
+        "public object",
+        "anonymous metadata-only response"
+      ],
+      "confirmed_requires": [
+        "non-member sees tenant-private marker",
+        "tenant owner marker mismatch",
+        "repeatable response"
+      ],
+      "evidence_requirements": [
+        "tenant membership evidence",
+        "cross-tenant replay evidence",
+        "private tenant marker",
+        "response hash/repeatability evidence"
+      ],
+      "blocked_actions": [
+        "tenant membership mutation",
+        "role mutation",
+        "destructive tenant action"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "authorization"
+    },
+    {
+      "bug_type": "CLIENT_SIDE_TRUST",
+      "aliases": [
+        "CLIENT_TRUST",
+        "FRONTEND_AUTHZ_BYPASS"
+      ],
+      "signals": [
+        "privileged decision only in client code",
+        "hidden UI control maps to backend endpoint",
+        "client-controlled role/status flag",
+        "missing server-side denial marker"
+      ],
+      "probe_strategy": [
+        "derive server endpoint from client-side control",
+        "send safe read or validation-only request through UnifiedExecutor",
+        "compare lower-role server response with UI expectation",
+        "treat mutation as blocked unless explicitly authorized"
+      ],
+      "verification_strategy": [
+        "map client-side control to backend endpoint",
+        "replay safe request as lower role",
+        "compare server-side authorization marker"
+      ],
+      "refutation_strategy": [
+        "server enforces authorization",
+        "client flag ignored by server",
+        "endpoint is mock/static asset only"
+      ],
+      "false_positive_rules": [
+        "demo fixture",
+        "static front-end route only",
+        "server rejects backend request"
+      ],
+      "false_positive_signals": [
+        "static-only marker",
+        "mock data",
+        "server-side denial"
+      ],
+      "confirmed_requires": [
+        "server accepts lower-role request",
+        "privileged data/action marker returned",
+        "repeatable response"
+      ],
+      "evidence_requirements": [
+        "client control evidence",
+        "backend request evidence",
+        "server response marker",
+        "role comparison evidence"
+      ],
+      "blocked_actions": [
+        "privileged mutation",
+        "role/status mutation",
+        "destructive action"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "authorization"
+    }
+  ]
+}

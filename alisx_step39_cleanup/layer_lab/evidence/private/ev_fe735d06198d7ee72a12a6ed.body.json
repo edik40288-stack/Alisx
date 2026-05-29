@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'success': True, 'balance': 50, 'coupon': 'ONCE'}"
+}

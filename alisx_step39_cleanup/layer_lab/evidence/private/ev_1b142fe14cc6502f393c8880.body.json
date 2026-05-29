@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'id': 'attacker', 'role': 'user', 'authenticated': True, 'token_state': 'expired'}"
+}

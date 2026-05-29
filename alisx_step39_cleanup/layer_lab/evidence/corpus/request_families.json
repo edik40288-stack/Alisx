@@ -1,0 +1,68 @@
+{
+  "GET:shop10.local:/api/csrf:generic": [
+    "csrf",
+    "victim_csrf"
+  ],
+  "GET:shop10.local:/api/orders/{id}:generic": [
+    "v_order_read",
+    "a_order_read"
+  ],
+  "GET:shop10.local:/api/session/me:session_auth": [
+    "session_weak"
+  ],
+  "GET:shop10.local:/api/tenants/t-a/projects/p11:generic": [
+    "a_tenant"
+  ],
+  "GET:shop10.local:/api/tenants/t-v/projects/p77:generic": [
+    "v_tenant"
+  ],
+  "GET:shop10.local:/api/users/victim/profile:generic": [
+    "exposure"
+  ],
+  "GET:shop10.local:/assets/app.js:generic": [
+    "noise0"
+  ],
+  "GET:shop10.local:/cdn/font.woff2:generic": [
+    "noise4"
+  ],
+  "GET:shop10.local:/metrics:admin_misconfig": [
+    "noise3"
+  ],
+  "GET:shop10.local:/static/logo.png:generic": [
+    "noise1"
+  ],
+  "GET:shop10.local:/v1/traces:generic": [
+    "noise2"
+  ],
+  "GET:shop10.local:/ws:generic": [
+    "ws_open"
+  ],
+  "PATCH:shop10.local:/api/cart/c1/discount:generic": [
+    "a_discount_over"
+  ],
+  "PATCH:shop10.local:/api/tenants/t-v/projects/p77:generic": [
+    "a_tenant_x"
+  ],
+  "POST:shop10.local:/api/admin/users/victim/ban:admin_misconfig": [
+    "admin_action"
+  ],
+  "POST:shop10.local:/api/cart:generic": [
+    "a_checkout_start"
+  ],
+  "POST:shop10.local:/api/checkout:generic": [
+    "a_unverified_checkout"
+  ],
+  "POST:shop10.local:/api/coupons/one-time/redeem:generic": [
+    "race1"
+  ],
+  "POST:shop10.local:/api/orders/{id}/approve:generic": [
+    "a_bola_mut"
+  ],
+  "POST:shop10.local:/api/realtime/rooms/victim-room/messages:generic": [
+    "ws_send"
+  ],
+  "POST:shop10.local:/graphql:graphql": [
+    "gql_v",
+    "gql_a"
+  ]
+}

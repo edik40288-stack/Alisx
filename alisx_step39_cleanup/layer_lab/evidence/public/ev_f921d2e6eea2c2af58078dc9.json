@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_f921d2e6eea2c2af58078dc9",
+  "request_metadata": {
+    "method": "GET",
+    "url": "https://shop10.local/api/tenants/t-v/projects/p77",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "6e837fb680c76ab65e6d729588e7550352c3c0f519201f27cbb8d5997e53fc61"
+  },
+  "redacted_body_sample": "\n{'project_id': 'p77', 'tenant_id': 't-v', 'owner_id': 'victim', 'secret': 'x'}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_f9cea0065a2a1640836f"
+  ],
+  "role_information": {
+    "role": "victim"
+  },
+  "timestamps": {
+    "created_at": 1779445914.5927703
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "client_side_role_enforcement"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

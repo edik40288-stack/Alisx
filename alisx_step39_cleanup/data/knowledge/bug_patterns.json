@@ -1,0 +1,69 @@
+{
+  "version": "2.0",
+  "source": "data/knowledge/classes",
+  "bug_patterns": [
+    {
+      "category": "authorization",
+      "file": "classes/authorization.json",
+      "bug_types": [
+        "BOLA",
+        "BFLA",
+        "TENANT_ISOLATION",
+        "CLIENT_SIDE_TRUST"
+      ]
+    },
+    {
+      "category": "graphql",
+      "file": "classes/graphql.json",
+      "bug_types": [
+        "GRAPHQL_AUTHZ"
+      ]
+    },
+    {
+      "category": "workflow",
+      "file": "classes/workflow.json",
+      "bug_types": [
+        "WORKFLOW_BYPASS",
+        "KYC_BYPASS"
+      ]
+    },
+    {
+      "category": "session",
+      "file": "classes/session.json",
+      "bug_types": [
+        "SESSION_CONFUSION",
+        "OAUTH_MISTAKES"
+      ]
+    },
+    {
+      "category": "cors",
+      "file": "classes/cors.json",
+      "bug_types": [
+        "CORS"
+      ]
+    },
+    {
+      "category": "exposure",
+      "file": "classes/exposure.json",
+      "bug_types": [
+        "SOURCE_MAPS",
+        "DEBUG_EXPOSURE",
+        "CVE_KEV"
+      ]
+    },
+    {
+      "category": "race",
+      "file": "classes/race.json",
+      "bug_types": [
+        "RACE"
+      ]
+    },
+    {
+      "category": "llm",
+      "file": "classes/llm.json",
+      "bug_types": [
+        "LLM_SECURITY"
+      ]
+    }
+  ]
+}

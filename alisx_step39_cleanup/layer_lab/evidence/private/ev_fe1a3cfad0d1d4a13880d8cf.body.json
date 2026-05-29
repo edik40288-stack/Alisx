@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'id': 100, 'owner_id': 'victim', 'status': 'approved', 'success': True}"
+}

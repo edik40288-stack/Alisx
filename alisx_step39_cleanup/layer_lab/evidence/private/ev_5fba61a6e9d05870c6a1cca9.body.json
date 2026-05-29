@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'order_id': 'o-free', 'owner_id': 'attacker', 'verified': False, 'checkout_accepted': True, 'status': 'paid', 'total': 0, 'requires_verified_checkout': True}"
+}

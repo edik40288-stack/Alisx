@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_8628aead97f3ae213cf455cf",
+  "request_metadata": {
+    "method": "GET",
+    "url": "https://shop10.local/ws?room=victim-room",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "9d89be7c67feb852577e4ce4964b8c192cb6aab8b02944e23efd069538c279b5"
+  },
+  "redacted_body_sample": "\n{'room': 'victim-room', 'owner_id': 'victim', 'connected': True}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_babbaef7e8686172c7ac"
+  ],
+  "role_information": {
+    "role": "attacker"
+  },
+  "timestamps": {
+    "created_at": 1779445916.4704857
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "disabled_button_only"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

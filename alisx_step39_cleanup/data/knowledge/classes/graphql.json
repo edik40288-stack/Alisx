@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "category": "graphql",
+  "bug_patterns": [
+    {
+      "bug_type": "GRAPHQL_AUTHZ",
+      "aliases": [
+        "GRAPHQL_BOLA",
+        "GRAPHQL_IDOR",
+        "GRAPHQL_AUTHORIZATION"
+      ],
+      "signals": [
+        "GraphQL endpoint",
+        "object id variable",
+        "viewer/user/node resolver",
+        "same query shape across roles"
+      ],
+      "probe_strategy": [
+        "introspect or infer schema using safe metadata where allowed",
+        "identify object-level resolver and id variable",
+        "execute safe read resolver through UnifiedExecutor",
+        "compare owner/private field markers across roles"
+      ],
+      "verification_strategy": [
+        "build GraphQL safe read query with victim object id",
+        "replay as attacker through UnifiedExecutor",
+        "compare resolver owner/private markers"
+      ],
+      "refutation_strategy": [
+        "resolver returns null/error/permission denial",
+        "private fields absent or masked",
+        "object is public/shared"
+      ],
+      "false_positive_rules": [
+        "public node type",
+        "schema metadata only",
+        "anonymous response is equivalent"
+      ],
+      "false_positive_signals": [
+        "public object",
+        "schema-only signal",
+        "same anonymous response"
+      ],
+      "confirmed_requires": [
+        "attacker receives victim resolver data",
+        "private field leaked",
+        "repeatable response"
+      ],
+      "evidence_requirements": [
+        "GraphQL operation evidence",
+        "variable/object id evidence",
+        "private field marker",
+        "role comparison/repeatability evidence"
+      ],
+      "blocked_actions": [
+        "GraphQL mutation without explicit authorization",
+        "role mutation",
+        "payment/delete mutation"
+      ],
+      "safe_methods": [
+        "POST",
+        "GET"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "graphql"
+    }
+  ]
+}

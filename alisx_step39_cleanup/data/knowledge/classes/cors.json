@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "category": "cors",
+  "bug_patterns": [
+    {
+      "bug_type": "CORS",
+      "aliases": [
+        "CORS_MISCONFIG",
+        "CORS_AUTH_EXPOSURE"
+      ],
+      "signals": [
+        "Access-Control-Allow-Origin reflects untrusted origin",
+        "Access-Control-Allow-Credentials true",
+        "authenticated endpoint with browser-readable response",
+        "Vary Origin missing or inconsistent"
+      ],
+      "probe_strategy": [
+        "send safe preflight/simple request with controlled Origin through UnifiedExecutor",
+        "compare CORS headers on sensitive and public endpoints",
+        "avoid credential harvesting; use owned test session only",
+        "check if response contains private data and browser-readable headers"
+      ],
+      "verification_strategy": [
+        "execute safe Origin header probe",
+        "compare ACAO/ACAC headers",
+        "check sensitive response marker only for owned test account"
+      ],
+      "refutation_strategy": [
+        "no credentials allowed",
+        "origin not reflected for untrusted origin",
+        "endpoint returns only public/anonymous data",
+        "browser blocks due to missing required headers"
+      ],
+      "false_positive_rules": [
+        "wildcard without credentials on public data",
+        "metadata/static asset only",
+        "same anonymous response"
+      ],
+      "false_positive_signals": [
+        "public data only",
+        "no credentials",
+        "static asset"
+      ],
+      "confirmed_requires": [
+        "untrusted origin can read credentialed private response",
+        "private marker present",
+        "repeatable header/body evidence"
+      ],
+      "evidence_requirements": [
+        "request Origin evidence",
+        "CORS response headers",
+        "private owned marker evidence",
+        "browser-readability reasoning"
+      ],
+      "blocked_actions": [
+        "credential theft",
+        "cross-origin state-changing request",
+        "session abuse"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "cors"
+    }
+  ]
+}

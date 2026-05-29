@@ -1,0 +1,8 @@
+name: full-authorized-own-accounts
+mode: full
+input_dir: data/input
+reports_dir: data/reports
+budgets:
+  max_requests_per_engine: 50
+  max_runtime_seconds: 1800
+  max_concurrency: 3

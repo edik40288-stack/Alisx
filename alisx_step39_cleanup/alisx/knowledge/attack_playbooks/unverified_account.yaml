@@ -1,0 +1,34 @@
+state: UNVERIFIED_ACCOUNT
+doors:
+  - family: wallet_access
+    match:
+      path_keywords: [wallet, balance, account, portfolio, withdraw, deposit, beneficiary]
+      methods: [GET, POST, PUT, PATCH]
+    mutations:
+      - same_request_baseline
+      - own_unverified
+      - victim_id_swap
+      - no_auth
+      - role_header_user
+      - status_override_verified
+      - kyc_status_approved
+      - graphql_field_expand
+      - internal_api_read
+      - feature_flag_override
+      - step_skip
+      - status_parameter_override
+    min_attempts: 7
+  - family: transaction_access
+    match:
+      path_keywords: [transaction, activity, history, order, invoice, payment]
+      methods: [GET, POST]
+    mutations:
+      - same_request_baseline
+      - own_unverified
+      - victim_id_swap
+      - query_id_swap
+      - body_id_swap
+      - graphql_variable_swap
+      - pagination_expand
+      - no_auth
+    min_attempts: 7

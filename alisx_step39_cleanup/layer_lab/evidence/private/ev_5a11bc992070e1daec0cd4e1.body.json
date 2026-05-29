@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'cart_id': 'c1', 'owner_id': 'attacker', 'discount_pct': 100, 'max_discount_pct': 50, 'limit_exceeded': True, 'status': 'discounted'}"
+}

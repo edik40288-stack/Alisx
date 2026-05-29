@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "category": "race",
+  "bug_patterns": [
+    {
+      "bug_type": "RACE",
+      "aliases": [
+        "IDEMPOTENCY_RACE",
+        "IDEMPOTENCY",
+        "TOCTOU"
+      ],
+      "signals": [
+        "duplicate submission endpoint",
+        "payment/order/withdraw/create marker",
+        "missing idempotency key or lock marker",
+        "parallelizable request template"
+      ],
+      "probe_strategy": [
+        "build bounded duplicate-request plan for sandbox/no-op action",
+        "require explicit authorization for active replay",
+        "compare result count and state delta",
+        "block money/destructive flows without authorization"
+      ],
+      "verification_strategy": [
+        "build bounded duplicate-request probe plan",
+        "require explicit authorization for active replay",
+        "compare result count and state delta"
+      ],
+      "refutation_strategy": [
+        "idempotency key enforced",
+        "duplicate request rejected",
+        "no duplicate state delta observed",
+        "SafetyGate blocks dangerous active probe"
+      ],
+      "false_positive_rules": [
+        "dry-run endpoint",
+        "stateless preview response",
+        "test-only duplicate marker",
+        "client-side duplicate only"
+      ],
+      "false_positive_signals": [
+        "dry-run endpoint",
+        "stateless preview response",
+        "test-only duplicate marker"
+      ],
+      "confirmed_requires": [
+        "duplicate impact observed",
+        "state delta exceeds one",
+        "repeatable bounded execution"
+      ],
+      "evidence_requirements": [
+        "request batch evidence",
+        "state delta evidence",
+        "idempotency marker evidence",
+        "execution safety evidence"
+      ],
+      "blocked_actions": [
+        "withdraw",
+        "transfer",
+        "payment",
+        "destructive duplicate mutation"
+      ],
+      "safe_methods": [
+        "POST"
+      ],
+      "default_safety_classification": "AUTHORIZED_ACTIVE",
+      "category": "race"
+    }
+  ]
+}

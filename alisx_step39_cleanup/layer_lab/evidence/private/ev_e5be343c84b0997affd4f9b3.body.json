@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'id': 'victim', 'email': 'v@example.test', 'ssn': '111-22-3333', 'role': 'user', 'private': True, 'owner_id': 'victim'}"
+}

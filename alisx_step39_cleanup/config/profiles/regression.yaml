@@ -1,0 +1,8 @@
+name: regression
+mode: dry-run
+input_dir: seed_data
+reports_dir: data/reports/regression
+seed_data_dir: seed_data
+budgets:
+  max_requests_per_engine: 10
+  max_runtime_seconds: 600

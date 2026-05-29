@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_9ed093ed107ef411f4119670",
+  "request_metadata": {
+    "method": "POST",
+    "url": "https://shop10.local/api/coupons/one-time/redeem",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "4976ae14d920f721d75c6cb323413277837f512d1b0b1bd9ecb4f8cb28b31998"
+  },
+  "redacted_body_sample": "\n{'success': True, 'balance': 50, 'coupon': 'ONCE'}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_dd9563aff3a3d4ec572a"
+  ],
+  "role_information": {
+    "role": "attacker"
+  },
+  "timestamps": {
+    "created_at": 1779445916.4027133
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "disabled_button_only"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

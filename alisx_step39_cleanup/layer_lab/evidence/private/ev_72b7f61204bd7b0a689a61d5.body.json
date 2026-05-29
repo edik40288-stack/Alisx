@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'cart_id': 'c1', 'owner_id': 'attacker', 'status': 'draft', 'next': '/api/discount'}"
+}

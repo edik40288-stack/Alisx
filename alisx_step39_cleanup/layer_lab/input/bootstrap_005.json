@@ -1,0 +1,23 @@
+{
+  "capture_role": "attacker",
+  "request": {
+    "url": "https://shop10.local/login",
+    "method": "GET",
+    "headers": {
+      "Accept": "text/html,application/json,*/*"
+    }
+  },
+  "response": {
+    "status": null,
+    "headers": {},
+    "body": ""
+  },
+  "url": "https://shop10.local/login",
+  "method": "GET",
+  "status": null,
+  "response_body": "",
+  "captured_at": "2026-05-25T20:34:59Z",
+  "source": "target_bootstrap_capture",
+  "forms_observed": [],
+  "links_observed_count": 0
+}

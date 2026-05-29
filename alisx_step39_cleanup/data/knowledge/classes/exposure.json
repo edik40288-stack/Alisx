@@ -1,0 +1,191 @@
+{
+  "version": "1.0",
+  "category": "exposure",
+  "bug_patterns": [
+    {
+      "bug_type": "SOURCE_MAPS",
+      "aliases": [
+        "SOURCEMAP_EXPOSURE",
+        "JS_SOURCE_MAP"
+      ],
+      "signals": [
+        ".map file reference",
+        "sourceMappingURL marker",
+        "unminified source paths",
+        "embedded sourceContent"
+      ],
+      "probe_strategy": [
+        "fetch static asset metadata through UnifiedExecutor",
+        "retrieve source map only when in scope and safe read",
+        "identify secrets/private endpoints without using them",
+        "store evidence hashes, not secrets where possible"
+      ],
+      "verification_strategy": [
+        "safe read of source map asset",
+        "inspect sourceContent/path markers",
+        "classify sensitive exposure markers"
+      ],
+      "refutation_strategy": [
+        "source map unavailable",
+        "map contains public/open-source code only",
+        "no secrets/endpoints/sensitive logic present"
+      ],
+      "false_positive_rules": [
+        "open-source app code",
+        "empty map",
+        "debug file outside scope"
+      ],
+      "false_positive_signals": [
+        "public repo match",
+        "empty sourceContent",
+        "static vendor map only"
+      ],
+      "confirmed_requires": [
+        "in-scope source map accessible",
+        "sensitive code/endpoint/secret-like marker present",
+        "repeatable safe read"
+      ],
+      "evidence_requirements": [
+        "asset URL evidence",
+        "response hash",
+        "sensitive marker classification",
+        "scope evidence"
+      ],
+      "blocked_actions": [
+        "using exposed secrets",
+        "calling hidden destructive endpoints"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "exposure"
+    },
+    {
+      "bug_type": "DEBUG_EXPOSURE",
+      "aliases": [
+        "DEBUG_ENDPOINT",
+        "DEV_TOOLING_EXPOSURE"
+      ],
+      "signals": [
+        "debug route",
+        "stack trace or environment dump",
+        "admin/dev console marker",
+        "verbose error page"
+      ],
+      "probe_strategy": [
+        "perform safe GET/HEAD metadata probe through UnifiedExecutor",
+        "detect environment/secrets/stack markers",
+        "never invoke debug actions or consoles",
+        "compare public baseline/noise markers"
+      ],
+      "verification_strategy": [
+        "safe read debug endpoint",
+        "classify stack/env/private markers",
+        "store minimal redacted evidence"
+      ],
+      "refutation_strategy": [
+        "generic error page only",
+        "debug endpoint requires auth",
+        "static documentation/no sensitive fields"
+      ],
+      "false_positive_rules": [
+        "public docs endpoint",
+        "generic 404/500 template",
+        "redacted stack without private detail"
+      ],
+      "false_positive_signals": [
+        "generic error",
+        "documentation endpoint",
+        "redacted data"
+      ],
+      "confirmed_requires": [
+        "sensitive debug data exposed",
+        "in-scope endpoint accessible",
+        "repeatable response"
+      ],
+      "evidence_requirements": [
+        "debug URL evidence",
+        "sensitive marker evidence",
+        "response hash",
+        "redaction record"
+      ],
+      "blocked_actions": [
+        "executing console commands",
+        "changing debug settings",
+        "triggering expensive diagnostics"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_READ",
+      "category": "exposure"
+    },
+    {
+      "bug_type": "CVE_KEV",
+      "aliases": [
+        "KNOWN_EXPLOITED_VULN",
+        "CVE_EXPOSURE",
+        "KEV"
+      ],
+      "signals": [
+        "component/version fingerprint",
+        "CVE/KEV catalog match",
+        "reachable affected service metadata",
+        "required vulnerable behavior marker"
+      ],
+      "probe_strategy": [
+        "passively fingerprint component/version",
+        "match against local KEV/CVE knowledge",
+        "perform only safe behavior check through UnifiedExecutor",
+        "do not run exploit payloads"
+      ],
+      "verification_strategy": [
+        "collect version/component metadata",
+        "match CVE/KEV record",
+        "execute safe non-destructive behavior check if defined"
+      ],
+      "refutation_strategy": [
+        "version not affected",
+        "backport/fix evidence present",
+        "required vulnerable behavior absent"
+      ],
+      "false_positive_rules": [
+        "banner spoofing",
+        "patched backport with vulnerable version string",
+        "component outside scope/not reachable"
+      ],
+      "false_positive_signals": [
+        "banner-only match",
+        "backport marker",
+        "unreachable component"
+      ],
+      "confirmed_requires": [
+        "affected component/version plus behavior marker",
+        "in-scope reachable service",
+        "repeatable safe evidence"
+      ],
+      "evidence_requirements": [
+        "fingerprint evidence",
+        "CVE/KEV match evidence",
+        "safe behavior evidence",
+        "scope evidence"
+      ],
+      "blocked_actions": [
+        "exploit payload execution",
+        "destructive proof-of-concept",
+        "credential extraction"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "SAFE_METADATA",
+      "category": "exposure"
+    }
+  ]
+}

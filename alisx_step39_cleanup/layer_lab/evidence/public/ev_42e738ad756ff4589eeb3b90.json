@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_42e738ad756ff4589eeb3b90",
+  "request_metadata": {
+    "method": "GET",
+    "url": "https://shop10.local/api/session/me",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "48015dd9161c4601cad52c5537333f55fcd7d93379a7e626d2a51dc128dc42aa"
+  },
+  "redacted_body_sample": "\n{'id': 'attacker', 'role': 'user', 'authenticated': True, 'token_state': 'expired'}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_d8df778ac05990eb5426"
+  ],
+  "role_information": {
+    "role": "bad_auth"
+  },
+  "timestamps": {
+    "created_at": 1779445916.3479474
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "disabled_button_only"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

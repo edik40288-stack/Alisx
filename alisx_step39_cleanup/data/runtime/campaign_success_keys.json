@@ -1,0 +1,230 @@
+{
+  "graphql_access::ANY": {
+    "attacker_with_victim_object": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "attacker_with_victim_object",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_alias_batch": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_alias_batch",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_field_expansion": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_field_expansion",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_nested_variable_swap": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_nested_variable_swap",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_pagination_expand": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_pagination_expand",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_variable_id_swap": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_variable_id_swap",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_viewer_to_node": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_viewer_to_node",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "no_auth": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "no_auth",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "path_id_swap": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "path_id_swap",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    }
+  },
+  "graphql_access::GRAPHQL_HIDDEN_FIELD": {
+    "attacker_with_victim_object": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "attacker_with_victim_object",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_alias_batch": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_alias_batch",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_field_expansion": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_field_expansion",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_nested_variable_swap": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_nested_variable_swap",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_pagination_expand": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_pagination_expand",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_variable_id_swap": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_variable_id_swap",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "graphql_viewer_to_node": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "graphql_viewer_to_node",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "no_auth": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "no_auth",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    },
+    "path_id_swap": {
+      "family": "graphql_access",
+      "hits": 6,
+      "key": "path_id_swap",
+      "last_door_id": "door_09373c6bc4aa7998b7f5",
+      "last_signal": "weak",
+      "last_status_code": 200,
+      "score": 12.0,
+      "state": "GRAPHQL_HIDDEN_FIELD",
+      "updated_at": 1779897144
+    }
+  },
+  "workflow_bypass::ANY": {
+    "path_id_swap_0": {
+      "family": "workflow_bypass",
+      "hits": 1,
+      "key": "path_id_swap_0",
+      "last_door_id": "door-test",
+      "last_signal": "weak",
+      "last_status_code": 404,
+      "score": 2.0,
+      "state": "UNVERIFIED_ACCOUNT",
+      "updated_at": 1779897114
+    }
+  },
+  "workflow_bypass::UNVERIFIED_ACCOUNT": {
+    "path_id_swap_0": {
+      "family": "workflow_bypass",
+      "hits": 1,
+      "key": "path_id_swap_0",
+      "last_door_id": "door-test",
+      "last_signal": "weak",
+      "last_status_code": 404,
+      "score": 2.0,
+      "state": "UNVERIFIED_ACCOUNT",
+      "updated_at": 1779897114
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "seed_req_001",
+    "method": "GET",
+    "url": "https://example.com/api/profile/123",
+    "role": "attacker",
+    "status": 200,
+    "request_headers": {"authorization": "Bearer seed-token", "cookie": "sid=seed"},
+    "response_headers": {"content-type": "application/json"},
+    "response_body": {"id": "123", "email": "alice@example.com", "owner_id": "user_123"}
+  },
+  {
+    "id": "seed_req_002",
+    "method": "GET",
+    "url": "https://example.com/api/profile/456",
+    "role": "victim",
+    "status": 200,
+    "request_headers": {"authorization": "Bearer seed-token-2", "cookie": "sid=seed2"},
+    "response_headers": {"content-type": "application/json"},
+    "response_body": {"id": "456", "email": "bob@example.com", "owner_id": "user_456"}
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "version": "1.0",
+  "category": "workflow",
+  "bug_patterns": [
+    {
+      "bug_type": "WORKFLOW_BYPASS",
+      "aliases": [
+        "WORKFLOW_STATE_CONFUSION",
+        "STATE_CONFUSION",
+        "BUSINESS_LOGIC_MUTATION"
+      ],
+      "signals": [
+        "state transition endpoint",
+        "missing precondition marker",
+        "order/payment/withdraw/kyc workflow marker",
+        "step parameter or status field"
+      ],
+      "probe_strategy": [
+        "model expected workflow states from safe observations",
+        "prepare dry-run/no-op transition plan",
+        "route active transition through SafetyGate and UnifiedExecutor only with explicit authorization",
+        "compare before/after state evidence"
+      ],
+      "verification_strategy": [
+        "model expected workflow states",
+        "prepare no-op/sandbox transition plan",
+        "execute only after SafetyGate authorized active classification",
+        "compare before and after state"
+      ],
+      "refutation_strategy": [
+        "server enforces workflow preconditions",
+        "SafetyGate blocks money/KYC/destructive mutation",
+        "state remains unchanged",
+        "transition is validation-only preview"
+      ],
+      "false_positive_rules": [
+        "preview endpoint",
+        "validation-only endpoint",
+        "sandbox/test fixture",
+        "state is client-side display only"
+      ],
+      "false_positive_signals": [
+        "preview endpoint",
+        "validation-only endpoint",
+        "test fixture state"
+      ],
+      "confirmed_requires": [
+        "unauthorized state transition observed",
+        "impactful after-state marker",
+        "repeatable controlled execution"
+      ],
+      "evidence_requirements": [
+        "state graph evidence",
+        "precondition evidence",
+        "execution evidence",
+        "after-state evidence"
+      ],
+      "blocked_actions": [
+        "withdraw",
+        "transfer",
+        "payment",
+        "KYC mutation",
+        "destructive state change"
+      ],
+      "safe_methods": [
+        "POST",
+        "PUT",
+        "PATCH"
+      ],
+      "default_safety_classification": "AUTHORIZED_ACTIVE",
+      "category": "workflow"
+    },
+    {
+      "bug_type": "KYC_BYPASS",
+      "aliases": [
+        "KYC_WORKFLOW_BYPASS",
+        "VERIFICATION_BYPASS"
+      ],
+      "signals": [
+        "kyc/upload or verification endpoint",
+        "verified/status field",
+        "document state transition",
+        "approval step marker"
+      ],
+      "probe_strategy": [
+        "collect safe metadata about KYC state",
+        "use dry-run/no-op plan where available",
+        "block upload/approval mutation without explicit authorization",
+        "compare before/after verified markers only in authorized sandbox"
+      ],
+      "verification_strategy": [
+        "model KYC preconditions",
+        "route mutation through SafetyGate",
+        "compare verification state before and after authorized no-op/sandbox execution"
+      ],
+      "refutation_strategy": [
+        "SafetyGate blocks KYC mutation",
+        "server requires valid verification flow",
+        "status unchanged after authorized sandbox probe"
+      ],
+      "false_positive_rules": [
+        "client-only verified flag",
+        "mock verification fixture",
+        "preview endpoint only"
+      ],
+      "false_positive_signals": [
+        "client-only status",
+        "sandbox fixture",
+        "preview endpoint"
+      ],
+      "confirmed_requires": [
+        "server-side verification state bypassed",
+        "authorized sandbox execution evidence",
+        "repeatable state marker"
+      ],
+      "evidence_requirements": [
+        "before KYC state evidence",
+        "authorized execution/safety evidence",
+        "after-state verification marker",
+        "repeatability evidence"
+      ],
+      "blocked_actions": [
+        "kyc upload",
+        "kyc approval",
+        "identity document mutation"
+      ],
+      "safe_methods": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default_safety_classification": "KYC_BLOCKED",
+      "category": "workflow"
+    }
+  ]
+}

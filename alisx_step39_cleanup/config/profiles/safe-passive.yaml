@@ -1,0 +1,8 @@
+name: safe-passive
+mode: dry-run
+input_dir: data/input
+reports_dir: data/reports
+allow_capture: false
+budgets:
+  max_requests_per_engine: 0
+  max_runtime_seconds: 300

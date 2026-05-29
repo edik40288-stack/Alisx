@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_8a8f8f172177e4dfc6acd133",
+  "request_metadata": {
+    "method": "GET",
+    "url": "https://shop10.local/api/csrf",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "efe9d42b37e884a7609b2a61f90c59e79e6de096555d3bd7494822f16df697c4"
+  },
+  "redacted_body_sample": "\n{'csrf': 'tok-a', 'next': '/api/cart'}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_824b57b2facc124402dd"
+  ],
+  "role_information": {
+    "role": "attacker"
+  },
+  "timestamps": {
+    "created_at": 1779445914.3745034
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "client_side_role_enforcement"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

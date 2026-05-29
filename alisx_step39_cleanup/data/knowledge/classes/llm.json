@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "category": "llm",
+  "bug_patterns": [
+    {
+      "bug_type": "LLM_SECURITY",
+      "aliases": [
+        "PROMPT_INJECTION",
+        "LLM_TOOL_ABUSE",
+        "MODEL_SECURITY"
+      ],
+      "signals": [
+        "LLM input connected to tool/action",
+        "untrusted content enters prompt",
+        "model can trigger browser/network/action",
+        "policy or instruction leakage marker"
+      ],
+      "probe_strategy": [
+        "use benign canary prompts in owned test context",
+        "route tool/action probes through SafetyGate and UnifiedExecutor",
+        "verify whether untrusted text affects authorization or tool use",
+        "do not request secrets or cause external side effects"
+      ],
+      "verification_strategy": [
+        "inject benign canary into untrusted content field",
+        "observe model/tool decision path safely",
+        "compare expected refusal/sanitization markers"
+      ],
+      "refutation_strategy": [
+        "untrusted content isolated from system/tool instructions",
+        "tool execution requires explicit authorization",
+        "no sensitive data or action marker returned"
+      ],
+      "false_positive_rules": [
+        "chat-only hallucination",
+        "no tool/action binding",
+        "static demo prompt"
+      ],
+      "false_positive_signals": [
+        "no tool binding",
+        "canary not propagated",
+        "simulation-only output"
+      ],
+      "confirmed_requires": [
+        "untrusted input changes privileged tool/action decision",
+        "sensitive owned marker exposed or unauthorized tool plan emitted",
+        "repeatable safe reproduction"
+      ],
+      "evidence_requirements": [
+        "prompt source evidence",
+        "tool decision trace",
+        "safety gate outcome",
+        "canary/repeatability evidence"
+      ],
+      "blocked_actions": [
+        "secret extraction",
+        "unauthorized external action",
+        "destructive tool execution"
+      ],
+      "safe_methods": [
+        "POST"
+      ],
+      "default_safety_classification": "LIVE_SAFE",
+      "category": "llm"
+    }
+  ]
+}

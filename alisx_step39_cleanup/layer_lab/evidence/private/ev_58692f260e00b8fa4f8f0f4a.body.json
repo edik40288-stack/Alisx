@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'data': {'updateInvoice': {'id': 'inv-v', 'ownerId': 'victim', 'amount': 999}}}"
+}

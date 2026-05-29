@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'success': True, 'role_required': 'admin', 'actor_role': 'user', 'target_user': 'victim', 'status': 'banned'}"
+}

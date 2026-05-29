@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'room': 'victim-room', 'owner_id': 'victim', 'connected': True}"
+}

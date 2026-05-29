@@ -1,0 +1,36 @@
+{
+  "evidence_id": "ev_a7c8bab2a622b75f7de79315",
+  "request_metadata": {
+    "method": "POST",
+    "url": "https://shop10.local/graphql",
+    "engine": "frontend_client_trust"
+  },
+  "response_metadata": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "hashes": {
+    "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_body_sha256": "e66d7e85dd694ad54400f071ce8b002a88c6c305b185338582cccebf695651ab"
+  },
+  "redacted_body_sample": "\n{'data': {'updateInvoice': {'id': 'inv-v', 'ownerId': 'victim', 'amount': 10}}}",
+  "screenshots_metadata": [],
+  "replay_attempt_ids": [
+    "frontend_client_trust_fctp_e20d3c5f18dbf94190b1"
+  ],
+  "role_information": {
+    "role": "victim"
+  },
+  "timestamps": {
+    "created_at": 1779445915.0218232
+  },
+  "owner_markers": [],
+  "private_markers": [],
+  "capability_markers": [
+    "client_side_role_enforcement"
+  ],
+  "private": false,
+  "source": "frontend_client_trust_engine"
+}

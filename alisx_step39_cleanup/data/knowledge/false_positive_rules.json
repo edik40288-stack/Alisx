@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "rule_id": "public_object_not_bola",
+      "title": "Public object access is not BOLA/IDOR",
+      "bug_types": [
+        "BOLA",
+        "IDOR",
+        "GRAPHQL_BOLA",
+        "TENANT_ISOLATION",
+        "CORS",
+        "CORS_REFLECTION"
+      ],
+      "signals_any": [
+        "public_object",
+        "object_visibility_public",
+        "public_profile",
+        "shared_object"
+      ],
+      "outcome": "REFUTED",
+      "reason": "public_object_not_authorization_bypass"
+    },
+    {
+      "rule_id": "missing_csp_only_hardening",
+      "title": "Missing CSP alone is hardening, not confirmed vulnerability",
+      "bug_types": [
+        "DEBUG_EXPOSURE",
+        "CLIENT_SIDE_TRUST",
+        "CORS",
+        "EXPOSURE",
+        "SECURITY_HEADERS",
+        "MISCONFIGURATION"
+      ],
+      "signals_any": [
+        "missing_csp",
+        "missing_csp_only",
+        "header_missing_csp"
+      ],
+      "requires_absent": [
+        "exploitable_script_execution",
+        "private_data_leaked",
+        "credential_exposure"
+      ],
+      "outcome": "INCONCLUSIVE",
+      "classification": "HARDENING",
+      "reason": "hardening_only_missing_csp"
+    },
+    {
+      "rule_id": "version_only_cve_not_confirmed",
+      "title": "Version-only CVE match requires exploitability/evidence",
+      "bug_types": [
+        "CVE_KEV",
+        "CVE",
+        "KEV"
+      ],
+      "signals_any": [
+        "version_only",
+        "banner_only",
+        "cve_version_match_only"
+      ],
+      "requires_absent": [
+        "exploitability_observed",
+        "kev_behavior_observed",
+        "private_data_leaked"
+      ],
+      "outcome": "INCONCLUSIVE",
+      "reason": "version_only_cve_not_exploitability_evidence"
+    },
+    {
+      "rule_id": "nonce_only_dom_diff",
+      "title": "Nonce-only DOM diff is not a vulnerability",
+      "bug_types": [
+        "CLIENT_SIDE_TRUST",
+        "DEBUG_EXPOSURE",
+        "WORKFLOW_BYPASS",
+        "SESSION_CONFUSION"
+      ],
+      "signals_any": [
+        "nonce_only_dom_diff",
+        "csrf_nonce_diff_only",
+        "dynamic_nonce_only"
+      ],
+      "outcome": "REFUTED",
+      "reason": "nonce_only_diff_not_security_impact"
+    },
+    {
+      "rule_id": "redirect_only_not_auth_bypass",
+      "title": "Redirect-only behavior does not prove auth bypass",
+      "bug_types": [
+        "BFLA",
+        "WORKFLOW_BYPASS",
+        "OAUTH_MISTAKES",
+        "SESSION_CONFUSION"
+      ],
+      "signals_any": [
+        "redirect_only",
+        "login_redirect_only",
+        "oauth_redirect_only"
+      ],
+      "requires_absent": [
+        "private_marker_observed",
+        "capability_marker_observed",
+        "forbidden_transition_executed"
+      ],
+      "outcome": "INCONCLUSIVE",
+      "reason": "redirect_only_not_auth_bypass"
+    },
+    {
+      "rule_id": "graphql_error_not_data_leak",
+      "title": "GraphQL errors alone are not data leaks",
+      "bug_types": [
+        "GRAPHQL_AUTHZ",
+        "GRAPHQL_BOLA"
+      ],
+      "signals_any": [
+        "graphql_error_only",
+        "graphql_validation_error",
+        "graphql_stackless_error"
+      ],
+      "requires_absent": [
+        "private_field_leaked",
+        "owner_marker_observed",
+        "attacker_sees_victim_marker"
+      ],
+      "outcome": "INCONCLUSIVE",
+      "reason": "graphql_error_without_data_leak"
+    },
+    {
+      "rule_id": "same_anonymous_response_not_private_leak",
+      "title": "Same anonymous response does not prove private data leak",
+      "bug_types": [
+        "BOLA",
+        "IDOR",
+        "TENANT_ISOLATION",
+        "GRAPHQL_BOLA",
+        "SOURCE_MAPS",
+        "DEBUG_EXPOSURE"
+      ],
+      "signals_any": [
+        "same_anonymous_response",
+        "anonymous_response_same",
+        "no_auth_same_response"
+      ],
+      "outcome": "REFUTED",
+      "reason": "same_anonymous_response_not_private_leak"
+    },
+    {
+      "rule_id": "cors_public_only_not_vulnerability",
+      "title": "Credentialed CORS on public content is not confirmed exposure",
+      "bug_types": [
+        "CORS",
+        "CORS_REFLECTION",
+        "MISCONFIGURATION"
+      ],
+      "signals_any": [
+        "cors_public_only"
+      ],
+      "requires_absent": [
+        "private_marker_observed",
+        "private_data_leaked",
+        "credential_exposure"
+      ],
+      "outcome": "REFUTED",
+      "reason": "cors_public_only_not_private_data_exposure"
+    }
+  ]
+}

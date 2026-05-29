@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'csrf': 'tok-a', 'next': '/api/cart'}"
+}

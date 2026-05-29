@@ -1,0 +1,4 @@
+{
+  "request_body": "",
+  "response_body": "{'project_id': 'p77', 'tenant_id': 't-v', 'owner_id': 'victim', 'name': 'pwn', 'success': True}"
+}
