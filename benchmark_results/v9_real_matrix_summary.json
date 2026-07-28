@@ -1,0 +1,55 @@
+{
+  "actors": [
+    "A",
+    "B",
+    "LOW",
+    "NO_AUTH"
+  ],
+  "baseline_executed": 16,
+  "checks_executed": 273,
+  "checks_generated": 273,
+  "crash_count": 0,
+  "endpoints_from_capture": 16,
+  "engine": "ALISX Professional Real Workflow Matrix v9",
+  "family_counts": {
+    "credentialed_cors": 16,
+    "cross_actor_same_resource": 20,
+    "graphql_introspection": 1,
+    "low_role_access": 12,
+    "mass_assignment": 112,
+    "method_override": 48,
+    "no_auth_access": 16,
+    "object_id_swap": 14,
+    "object_id_swap_body": 6,
+    "price_amount_tamper": 14,
+    "state_jump": 14
+  },
+  "finding_counts": {
+    "broken_object_level_authorization": 20,
+    "business_logic_price_amount_tamper": 9,
+    "business_logic_state_jump": 12,
+    "credentialed_cors_origin": 16,
+    "cross_actor_private_resource_access": 20,
+    "graphql_schema_exposure": 1,
+    "low_role_private_resource_access": 12,
+    "mass_assignment_trusted_field": 57,
+    "no_auth_private_access": 8
+  },
+  "findings": 155,
+  "mode": "run",
+  "object_refs": 80,
+  "object_refs_by_actor": {
+    "A": 34,
+    "B": 23,
+    "LOW": 23
+  },
+  "quality_gate": {
+    "fail_reasons": [],
+    "passed": true,
+    "response_body_endpoints": 16
+  },
+  "requests_sent": 599,
+  "selected_targets": 16,
+  "transport_errors": 0,
+  "verified_findings": 155
+}

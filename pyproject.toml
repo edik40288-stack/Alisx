@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alisx-security-pipeline"
+version = "0.3.0"
+description = "ALISX unified authorized security pipeline: Stage 1 mapper + Stage 2 mutation engine + Stage 3 verifier/proof layer"
+requires-python = ">=3.11"
+dependencies = [
+  "playwright>=1.44",
+  "httpx>=0.27",
+  "requests>=2.31"
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.44"]
+har = ["haralyzer>=2.0"]
+
+[project.scripts]
+alisx-stage1 = "stage1_mapper.cli:main"
+alisx-stage2 = "stage2_core.cli:main"
+alisx-stage3 = "stage3_verifier.cli:main"
+alisx-pipeline = "alisx_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stage1_mapper*", "stage2_core*", "stage3_verifier*", "alisx_pipeline*"]

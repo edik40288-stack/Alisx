@@ -1,0 +1,22 @@
+ALISX unified one-command selftest
+
+Command executed in build environment:
+python -m alisx_pipeline.cli one-command --selftest
+
+Result:
+exit_code=0
+passed=true
+missing_required_classes=[]
+selected_targets=16
+baseline_executed=16
+checks_generated=273
+checks_executed=273
+requests_sent=599
+findings=155
+verified_findings=155
+transport_errors=0
+crash_count=0
+quality_gate.passed=true
+
+This test verifies that the one-command entrypoint invokes the integrated system path, not a separate isolated block:
+one-command -> benchmark harness -> real matrix engine -> replay -> semantic finding -> verifier output.
