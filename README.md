@@ -62,3 +62,16 @@ The pipeline executes a continuous flow:
 
 ## License
 This project is licensed under the MIT License.
+
+
+## Repository map and architecture
+
+The canonical installable implementation is the root three-stage pipeline: `stage1_mapper` → `stage2_core` → `stage3_verifier`, orchestrated by `alisx_pipeline`. The installed CLI entry point is `alisx-pipeline`.
+
+For Windows two-actor workflow, use `RUN_ORGANISM_WINDOWS.ps1`, which runs `alisx-pipeline organism`. This path performs preflight, actor capture, the Stage 2 real matrix, and Stage 3 verification/reporting; it is distinct from the generic `alisx-pipeline run` flow.
+
+The large `alisx_step39_cleanup/` directory contains a separate NEXUS implementation. It is not included in the root setuptools package list and is not part of the standard organism entrypoint. It is retained as a separate/experimental line pending dependency review.
+
+See [Russian repository guide](docs/REPOSITORY_GUIDE_RU.md) for the source-of-truth map, execution paths, boundaries, and cleanup priorities.
+
+**Validation status:** documentation describes the code structure; it does not claim that all findings are exploitable, that every PoC is reproducible, or that a full CI/production validation has passed.
